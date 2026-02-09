@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* Crafting Dream Space - Wooden Interior Design System */
+
+@layer base {
+  :root {
+    /* Warm cream background */
+    --background: 40 33% 96%;
+    --foreground: 25 30% 15%;
+
+    /* Rich walnut brown for cards */
+    --card: 35 25% 92%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 40 33% 96%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Deep walnut primary */
+    --primary: 25 45% 25%;
+    --primary-foreground: 40 33% 96%;
+
+    /* Warm oak secondary */
+    --secondary: 35 30% 85%;
+    --secondary-foreground: 25 30% 15%;
+
+    /* Muted wood tones */
+    --muted: 35 20% 88%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Forest green accent */
+    --accent: 145 35% 28%;
+    --accent-foreground: 40 33% 96%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 33% 96%;
+
+    --border: 35 25% 82%;
+    --input: 35 25% 82%;
+    --ring: 25 45% 25%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --wood-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    
+    --gradient-wood: linear-gradient(135deg, hsl(25 45% 25%), hsl(30 40% 35%));
+    --gradient-warm: linear-gradient(180deg, hsl(40 33% 96%), hsl(35 25% 92%));
+    --gradient-hero: linear-gradient(135deg, hsl(25 30% 15% / 0.9), hsl(25 30% 15% / 0.7));
+    
+    --shadow-wood: 0 4px 20px -4px hsl(25 45% 25% / 0.2);
+    --shadow-elevated: 0 20px 40px -12px hsl(25 30% 15% / 0.15);
+    --shadow-card: 0 8px 30px -8px hsl(25 30% 15% / 0.1);
+
+    --sidebar-background: 35 25% 92%;
+    --sidebar-foreground: 25 30% 15%;
+    --sidebar-primary: 25 45% 25%;
+    --sidebar-primary-foreground: 40 33% 96%;
+    --sidebar-accent: 145 35% 28%;
+    --sidebar-accent-foreground: 40 33% 96%;
+    --sidebar-border: 35 25% 82%;
+    --sidebar-ring: 25 45% 25%;
+  }
+
+  .dark {
+    --background: 25 30% 10%;
+    --foreground: 40 33% 92%;
+
+    --card: 25 25% 15%;
+    --card-foreground: 40 33% 92%;
+
+    --popover: 25 30% 10%;
+    --popover-foreground: 40 33% 92%;
+
+    --primary: 35 40% 70%;
+    --primary-foreground: 25 30% 10%;
+
+    --secondary: 25 20% 20%;
+    --secondary-foreground: 40 33% 92%;
+
+    --muted: 25 20% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 145 30% 45%;
+    --accent-foreground: 25 30% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 33% 92%;
+
+    --border: 25 20% 22%;
+    --input: 25 20% 22%;
+    --ring: 35 40% 70%;
+
+    --sidebar-background: 25 25% 12%;
+    --sidebar-foreground: 40 33% 92%;
+    --sidebar-primary: 35 40% 70%;
+    --sidebar-primary-foreground: 25 30% 10%;
+    --sidebar-accent: 145 30% 45%;
+    --sidebar-accent-foreground: 25 30% 10%;
+    --sidebar-border: 25 20% 22%;
+    --sidebar-ring: 35 40% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-wood {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-wood);
+  }
+
+  .bg-wood-pattern {
+    background-image: var(--wood-grain);
+  }
+
+  .shadow-wood {
+    box-shadow: var(--shadow-wood);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+}
